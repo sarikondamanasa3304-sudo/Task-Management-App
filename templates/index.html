@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>My Task Manager</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter your task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>My Tasks</h2>
+
+    {% for task in tasks %}
+    <div class="task-card">
+
+        <form action="/complete/{{ task[0] }}" method="POST">
+            <input
+                type="checkbox"
+                name="completed"
+                value="1"
+                {% if task[2] %}checked{% endif %}
+                onchange="this.form.submit()"
+            >
+        </form>
+
+       <form action="/edit/{{ task[0] }}" method="POST">
+        <input type="text" name="task" value="{{ task[1] }}" required>
+        <button type="submit">Update</button>
+        </form>
+
+        <a class="delete-btn" href="/delete/{{ task[0] }}">
+            Delete
+        </a>
+
+    </div>
+    {% endfor %}
+
+</body>
+</html>
